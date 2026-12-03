@@ -1,3 +1,7 @@
+package chapterFirst;
+import java.util.Random;
+import java.util.ArrayList;
+
 public class toy {
 
     /**
@@ -31,5 +35,9 @@ public class toy {
         toy1.quantity = 12;
         toy1.setPrice((toy1.price*0.5));
         System.out.println(toy1.price);
+
+        Random r = new Random();
+        System.out.println(r.nextInt());
+        ArrayList al = new ArrayList<>();
     }
 }
