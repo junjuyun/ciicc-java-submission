@@ -1,5 +1,3 @@
-package taskSubmit;
-
 public class task3 {
     public static void main(String[] args) {
         String a = "Wow";

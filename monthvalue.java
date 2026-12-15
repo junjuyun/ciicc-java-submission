@@ -1,4 +1,3 @@
-package taskSubmit;
 import java.util.Scanner;
 
 public class monthvalue {
@@ -26,6 +25,7 @@ public class monthvalue {
             case 12 -> System.out.println("December has " + MonthValueOdd);
         }
         
+        input.close();
     }
 }
 
