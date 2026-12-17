@@ -1,34 +1,26 @@
 import java.util.Scanner;
 
 public class task7 {
-    public static int add(int a, int b) {
-            return a + b;
-    }
-
-    public static int subtract(int a, int b) {
-            return a - b;
-    }
-
-    public static int multiply(int a, int b) {
-            return a * b;
-    }
-    
-    public static double divide(int a, int b) {
-        return (double) a / b;
-    }
-    
+        interface operation{
+            double apply(double a, double b);
+        }
     public static void main(String[] args) {
-        // Perform 4 basic arithmetic operations using methods on two numbers and display the results.
+
         Scanner sc = new Scanner(System.in);
         System.out.print("Enter the first number: ");
-        int firstNum = sc.nextInt();
+        double firstNum = sc.nextDouble();
         System.out.print("Enter the second number: ");
-        int secondNum = sc.nextInt();
+        double secondNum = sc.nextDouble();
 
-        System.out.println("Addition: " + add(firstNum, secondNum));
-        System.out.println("Subtraction: " + subtract(firstNum, secondNum));
-        System.out.println("Multiplication: " + multiply(firstNum, secondNum));
-        System.out.println("Division: " + divide(firstNum, secondNum));
+        operation addition = (a, b) -> a + b;
+        operation subtraction = (a, b) -> a - b;
+        operation multiplication = (a, b) -> a * b;
+        operation division = (a, b) -> b == 0 ? Double.NaN : a / b;
+
+        System.out.println("Addition: " + addition.apply(firstNum, secondNum));
+        System.out.println("Subtraction: " + subtraction.apply(firstNum, secondNum));
+        System.out.println("Multiplication: " + multiplication.apply(firstNum, secondNum));
+        System.out.println("Division: " + division.apply(firstNum, secondNum));
 
         sc.close();
     }
